@@ -1,5 +1,5 @@
 import * as process from 'node:process';
-import { eventSchema } from '../model/event';
+import { eventSchema, IEvent } from '../model/event';
 import fs from 'fs';
 import { join } from 'path';
 import matter from 'gray-matter';
@@ -13,10 +13,11 @@ const eventSchemaRefined = eventSchema
       const thumbPath = join(EVENTS_PICTURES_PATH, data.thumbnail);
       return fs.existsSync(thumbPath);
     },
-    data => ({
-      message: `Event picture [${join(EVENTS_PICTURES_PATH, data.thumbnail)}] does not exist`,
+    {
+      error: issue =>
+        `Event picture [${join(EVENTS_PICTURES_PATH, (issue.input as IEvent).thumbnail)}] does not exist`,
       path: ['thumbnail']
-    })
+    }
   )
   .refine(
     data => {
@@ -28,10 +29,10 @@ const eventSchemaRefined = eventSchema
       }
       return true;
     },
-    () => ({
-      message: `One or more speaker pictures don't exist`,
+    {
+      error: `One or more speaker pictures don't exist`,
       path: ['speakers', 'thumbnail']
-    })
+    }
   );
 
 const checkEvents = () => {
@@ -45,7 +46,7 @@ const checkEvents = () => {
     const parseResult = eventSchemaRefined.safeParse({ ...data, slug: eFile });
     if (!parseResult.success) {
       console.error(
-        `Error while parsing event ${eFile}\n${parseResult.error.errors.map(e => `${e.path} - ${e.message}`).join(', ')}`
+        `Error while parsing event ${eFile}\n${parseResult.error.issues.map(e => `${e.path} - ${e.message}`).join(', ')}`
       );
       process.exit(1);
     }

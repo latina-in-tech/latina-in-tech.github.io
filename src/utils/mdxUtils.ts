@@ -31,7 +31,7 @@ export function getEventFromSlug(slug: string): IEvent {
   const maybeEvent = eventSchema.safeParse({ ...data, slug });
   if (!maybeEvent.success) {
     throw new Error(
-      `Error parsing ${slug}: ${maybeEvent.error.errors.map(e => `${e.path} - ${e.message}`).join(', ')}`
+      `Error parsing ${slug}: ${maybeEvent.error.issues.map(e => `${e.path} - ${e.message}`).join(', ')}`
     );
   }
   return maybeEvent.data;

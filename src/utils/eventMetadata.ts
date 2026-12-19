@@ -1,6 +1,6 @@
 import { join } from 'path';
 import fs from 'fs';
-import sizeOf from 'image-size';
+import { imageSize } from 'image-size';
 import { Locale } from 'i18n.config';
 import { IEvent } from '@/model/event';
 import { Metadata } from '@/model/metadata';
@@ -27,7 +27,7 @@ const getImageSize = (publicPath: string) => {
   if (!fs.existsSync(filePath)) {
     throw new Error(`Event thumbnail [${publicPath}] does not exist.`);
   }
-  const { width, height } = sizeOf(filePath);
+  const { width, height } = imageSize(fs.readFileSync(filePath));
   if (!width || !height) {
     throw new Error(
       `Cannot read the size of the event thumbnail [${publicPath}].`

@@ -1,11 +1,12 @@
 import { join } from 'path';
 import {
+  CommunityMember,
   CommunityMemberOrError,
   CommunityMemberSchema
 } from '@/model/communityMember';
 import fs from 'fs';
 import matter from 'gray-matter';
-import sizeOf from 'image-size';
+import { imageSize } from 'image-size';
 
 const COMMUNITY_MEMBER_PICTURES_PATH = join(
   process.cwd(),
@@ -25,13 +26,14 @@ const validationSchema = CommunityMemberSchema.refine(
     if (!fileExists) {
       return false;
     }
-    const size = sizeOf(picturePath);
+    const size = imageSize(fs.readFileSync(picturePath));
     return size.height === size.width;
   },
-  data => ({
-    message: `Picture [${join(COMMUNITY_MEMBER_PICTURES_PATH, data.picture)}] does not exist or is not square.`,
+  {
+    error: issue =>
+      `Picture [${join(COMMUNITY_MEMBER_PICTURES_PATH, (issue.input as CommunityMember).picture)}] does not exist or is not square.`,
     path: ['picture']
-  })
+  }
 );
 /**
  * parse all community members from the file system

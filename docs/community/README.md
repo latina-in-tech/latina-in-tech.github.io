@@ -39,7 +39,7 @@ website: https://www.gdesossi.com/
 - add your picture in the [public/assets/community](https://github.com/latina-in-tech/latina-in-tech.github.io/tree/main/public/assets/community) folder, with the same name as the picture field in the `.mdx` file
    - the picture should be a square image (e.g. 200x200px)
 - try your changes locally
-   - `yarn dev`
+   - `npm run dev`
    - if there are any errors, they will be shown directly in the web page. In that case, fix them!
 
 <img src="imgs/error.png" />

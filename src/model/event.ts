@@ -36,7 +36,7 @@ export const eventSchema = z.object({
         const maybeSpeaker = speakerSchema.safeParse(JSON.parse(speaker));
         if (!maybeSpeaker.success) {
           throw new Error(
-            `Error parsing speaker: ${maybeSpeaker.error.errors.map(e => `${e.path} - ${e.message}`).join(', ')}`
+            `Error parsing speaker: ${maybeSpeaker.error.issues.map(e => `${e.path} - ${e.message}`).join(', ')}`
           );
         }
         return maybeSpeaker.data;
