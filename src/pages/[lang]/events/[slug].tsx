@@ -11,7 +11,7 @@ import Image from 'next/image';
 import Header from '@/components/Header';
 import EventActions from '@/components/event/EventActions';
 import Head from '@/components/HeadComponent';
-import { ZodSchema } from 'zod';
+import { ZodType } from 'zod';
 import { Locale } from 'i18n.config';
 import { getAllLocales } from '@/utils/locale';
 import { Metadata } from '@/model/metadata';
@@ -40,7 +40,7 @@ type ParseItemsReturn<T> = {
  */
 const parseItems = <T,>(
   items: string[],
-  schema: ZodSchema<T>
+  schema: ZodType<T>
 ): ParseItemsReturn<T> => {
   const parsed = items.map(item => schema.safeParse(JSON.parse(item)));
   return parsed.reduce(
@@ -50,7 +50,7 @@ const parseItems = <T,>(
       }
       return {
         ...acc,
-        errors: [...acc.errors, ...curr.error.errors.map(e => e.message)]
+        errors: [...acc.errors, ...curr.error.issues.map(e => e.message)]
       };
     },
     { items: [], errors: [] } as ParseItemsReturn<T>
