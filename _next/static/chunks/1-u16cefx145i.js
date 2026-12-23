@@ -4,7 +4,7 @@ __turbopack_load_page_chunks__("/[lang]/events/[slug]", [
   "static/chunks/2nmhex-wcljnt.js",
   "static/chunks/34tvq38baq737.js",
   "static/chunks/3-isb772cupei.js",
-  "static/chunks/1xfufgdrmfyft.js",
+  "static/chunks/0i89l0n2vr9dq.js",
   "static/chunks/1qsfugwwd8d43.js",
   "static/chunks/0jjrj1csqx717.js",
   "static/chunks/1xzaxapvkh7uz.css",
