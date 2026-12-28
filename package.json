@@ -43,7 +43,7 @@
     "eslint": "8.57.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-import": "^2.31.0",
-    "eslint-plugin-prettier": "^5.2.3",
+    "eslint-plugin-prettier": "^5.5.7",
     "eslint-plugin-react": "^7.35.0",
     "eslint-plugin-react-hooks": "^4.6.2",
     "npm-check-updates": "^17.1.1",
